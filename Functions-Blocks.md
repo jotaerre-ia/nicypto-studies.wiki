@@ -1,26 +1,26 @@
 ## Date Filter
 ### Function to filter BUY or SELL in a date window
 
-//********************************************************** DATE FILTER ****************************************************************
-// INPUTS
-enable_date_filter = input(title="--------------- Enable Date Filter ---------------", type=input.bool, defval=false)
-fromMonth = input(defval = 1,    title = "From Month",      type = input.integer, minval = 1, maxval = 12)
-fromDay   = input(defval = 1,    title = "From Day",        type = input.integer, minval = 1, maxval = 31)
-fromYear  = input(defval = 2020, title = "From Year",       type = input.integer, minval = 2015)
-thruMonth = input(defval = 4,    title = "Thru Month",      type = input.integer, minval = 1, maxval = 12)
-thruDay   = input(defval = 1,    title = "Thru Day",        type = input.integer, minval = 1, maxval = 31)
-thruYear  = input(defval = 2020, title = "Thru Year",       type = input.integer, minval = 2100)
-showDate  = input(defval = true, title = "Show Date Range", type = input.bool)
-// VARIABLES
-start     = timestamp(fromYear, fromMonth, fromDay, 00, 00)        // backtest start window
-finish    = timestamp(thruYear, thruMonth, thruDay, 23, 59)        // backtest finish window
-// FUNCTIONS
-inDate()  => time >= start and time <= finish ? true : false       // create function "within window of time"
-// APPLICATION
-if(enable_date_filter)
-    buy := buy and inDate()            // Just buy if is in the day.
-    sell := sell and inDate()          // Just sell if is in the day.
-//_______________________________________________________________________________________________________________________________________
+`//********************************************************** DATE FILTER ****************************************************************`
+`// INPUTS`
+`enable_date_filter = input(title="--------------- Enable Date Filter ---------------", type=input.bool, defval=false)`
+`fromMonth = input(defval = 1,    title = "From Month",      type = input.integer, minval = 1, maxval = 12)`
+`fromDay   = input(defval = 1,    title = "From Day",        type = input.integer, minval = 1, maxval = 31)`
+`fromYear  = input(defval = 2020, title = "From Year",       type = input.integer, minval = 2015)`
+`thruMonth = input(defval = 4,    title = "Thru Month",      type = input.integer, minval = 1, maxval = 12)`
+`thruDay   = input(defval = 1,    title = "Thru Day",        type = input.integer, minval = 1, maxval = 31)`
+`thruYear  = input(defval = 2020, title = "Thru Year",       type = input.integer, minval = 2100)`
+`showDate  = input(defval = true, title = "Show Date Range", type = input.bool)`
+`// VARIABLES`
+`start     = timestamp(fromYear, fromMonth, fromDay, 00, 00)        // backtest start window`
+`finish    = timestamp(thruYear, thruMonth, thruDay, 23, 59)        // backtest finish window`
+`// FUNCTIONS`
+`inDate()  => time >= start and time <= finish ? true : false       // create function "within window of time"`
+`// APPLICATION`
+`if(enable_date_filter)`
+    `buy := buy and inDate()            // Just buy if is in the day.`
+    `sell := sell and inDate()          // Just sell if is in the day.`
+`//_______________________________________________________________________________________________________________________________________`
 
 ***
 
