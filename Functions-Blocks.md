@@ -1,3 +1,69 @@
+initbar = 1 //input(2)
+
+R1 = highest(high[initbar],res_lenght)
+B_R1 = -highestbars(high[initbar],res_lenght)
+L1 = lowest(low[B_R1 + 1],res_lenght)
+B_L1 = -lowestbars(low[B_R1 + 1],res_lenght) + B_R1
+
+R2 = highest(high[B_L1 + 1],res_lenght)
+B_R2 = -highestbars(high[B_L1 + 1],res_lenght) + B_L1
+L2 = lowest(low[B_R2],res_lenght)
+B_L2 = -lowestbars(low[B_R2],res_lenght) + B_R2
+
+R3 = highest(high[B_L2+1], res_lenght)
+B_R3 = -highestbars(high[B_L2+1], res_lenght) + B_L2
+L3 = lowest(low[B_R3 + 1], res_lenght)
+B_L3 = -lowestbars(low[B_R3 + 1], res_lenght) + B_R3
+
+long = crossover(close, R1) and crossover(close, R2) and crossover(close, R3)
+short = crossunder(close, L1) and crossunder(close, L2) and crossunder(close, L3)
+
+buy = long
+sell = short
+
+alertcondition(long or short, title='Lateralization breakout', message='BREAKOUT NOW')
+
+## Simple MA Filter
+### Function to filter BUY or SELL orders 
+
+    //********************************************************* SIMPLE MA FILTER ************************************************************
+    // INPUTS
+    enable_simple_ma_filter = input(title="--------------- Enable MA Filter ---------------", defval=false, type = input.bool )
+    simple_ma_filter_lenght = input(title="Time", defval=20, type = input.integer )
+    // VARIABLES
+
+    // FUNCTIONS
+
+    // APPLICATION
+    if(enable_simple_ma_filter)
+        buy := buy and (close > sma(close, simple_ma_filter_lenght))
+        sell := sell and (close < sma(close, simple_ma_filter_lenght))
+    //_______________________________________________________________________________________________________________________________________
+
+***
+
+## Asset Compare
+### Function to compare current asset with other asset
+
+    //********************************************************** COMPARE FILTER *************************************************************
+    // INPUTS
+    enable_market_compare = input(title="--------------- Enable Market Compare ---------------", defval=false, type = input.bool )
+    //simple_ma_filter_lenght = input(title="Time", defval=20, type = input.integer)
+    // VARIABLES
+    ex_sma20 = sma(close, 20)
+    ex_sma8 = sma(close, 8)
+    sma20 = security("WDO1!", "15", ex_sma20, lookahead=barmerge.lookahead_off)
+    sma8 = security("WDO1!", "15", ex_sma8, lookahead=barmerge.lookahead_off)
+    // FUNCTIONS
+
+    // APPLICATION
+    if(enable_market_compare)
+        buy := buy and (sma8[0] > sma8[1]) and (sma20[0] > sma20[1])
+        sell := sell and (sma8[0] < sma8[1]) and (sma20[0] < sma20[1])
+    //_______________________________________________________________________________________________________________________________________
+
+***
+
 ## Date Filter
 ### Function to filter BUY or SELL in a date window
 
