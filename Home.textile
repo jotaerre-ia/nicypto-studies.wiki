@@ -1,0 +1,55 @@
+<details>
+  <summary>TIME FILTER</summary>
+  
+`
+//********************************************************** TIME FILTER ****************************************************************
+// INPUTS
+enable_time_filter = input(title="--------------- Enable time Filter ---------------", type=input.bool, defval=false)
+window = input(title="Time", defval="0900-1700:23456", options=["0900-1700:23456", "0900-12:00:246","0900-1000", "1000-1200", "1200-1300", "1300-1700"])
+showTime  = input(defval = false, title = "Show Date Range (Gray)", type = input.bool)
+// VARIABLES
+t = time(timeframe.period, window)
+// FUNCTIONS
+inTime()  => not na(t)
+// APPLICATION
+if(enable_time_filter)
+    buy := buy and inTime()             // Just buy if is in the day.
+    sell := sell and inTime()           // Just sell if is in the day.
+    
+bgcolor((inTime() and showTime) ? color.gray : color.white, transp=60)
+//_______________________________________________________________________________________________________________________________________
+
+`
+
+</details>
+
+<details>
+  <summary>DATE FILTER</summary>
+  
+`
+//********************************************************** DATE FILTER ****************************************************************
+// INPUTS
+enable_date_filter = input(title="--------------- Enable Date Filter ---------------", type=input.bool, defval=false)
+fromMonth = input(defval = 1,    title = "From Month (1 to 12)",      type = input.integer, minval = 1, maxval = 12)
+fromDay   = input(defval = 1,    title = "From Day (1 to 31)",        type = input.integer, minval = 1, maxval = 31)
+fromYear  = input(defval = 2020, title = "From Year",       type = input.integer, minval = 2015)
+thruMonth = input(defval = 4,    title = "Thru Month",      type = input.integer, minval = 1, maxval = 12)
+thruDay   = input(defval = 1,    title = "Thru Day (1 to 12)",        type = input.integer, minval = 1, maxval = 31)
+thruYear  = input(defval = 2020, title = "Thru Year (1 to 31)",       type = input.integer, minval = 2100)
+showDate  = input(defval = false, title = "Show Date Range (Yellow)", type = input.bool)
+
+// VARIABLES
+start     = timestamp(fromYear, fromMonth, fromDay, 00, 00)        // backtest start window
+finish    = timestamp(thruYear, thruMonth, thruDay, 23, 59)        // backtest finish window
+// FUNCTIONS
+inDate()  => time >= start and time <= finish ? true : false       // create function "within window of time"
+// APPLICATION
+if(enable_date_filter)
+    buy := buy and inDate()            // Just buy if is in the day.
+    sell := sell and inDate()          // Just sell if is in the day.
+    
+bgcolor((inDate() and showDate) ? color.yellow : color.white, transp=60)
+//_______________________________________________________________________________________________________________________________________
+`
+
+</details>
