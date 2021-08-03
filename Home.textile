@@ -53,3 +53,31 @@ bgcolor((inDate() and showDate) ? color.yellow : color.white, transp=60)
 `
 
 </details>
+
+</details>
+
+<details>
+  <summary>COMPARE FILTER</summary>
+  
+`
+//********************************************************** COMPARE FILTER ****************************************************************
+// INPUTS
+enable_market_compare = input(title="--------------- Enable Market Compare ---------------", defval=false, type = input.bool )
+//simple_ma_filter_lenght = input(title="Time", defval=20, type = input.integer)
+// VARIABLES
+ex_sma20 = sma(close, 20)
+ex_sma8 = sma(close, 8)
+sma20 = security("WDO1!", "5", ex_sma20, lookahead=barmerge.lookahead_off)
+sma8 = security("WDO1!", "5", ex_sma8, lookahead=barmerge.lookahead_off)
+// FUNCTIONS
+
+
+// APPLICATION
+if(enable_market_compare)
+    buy := buy and (sma8[0] > sma8[1]) and (sma20[0] > sma20[1])
+    sell := sell and (sma8[0] < sma8[1]) and (sma20[0] < sma20[1])
+//_______________________________________________________________________________________________________________________________________
+
+`
+
+</details>
