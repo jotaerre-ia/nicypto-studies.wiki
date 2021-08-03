@@ -81,3 +81,104 @@ if(enable_market_compare)
 `
 
 </details>
+
+<details>
+  <summary>ALERT</summary>
+  
+`
+//************************************************************* ALERT *******************************************************************
+// INPUTS
+enable_alert = input(title="Enable Alert", defval=false, type = input.bool)
+// APPLICATION
+// alertcondition(enable_alert and buy, title='RECOMENDAÇÃO', message='COMPRA')
+// alertcondition(enable_alert and sell, title='RECOMENDAÇÃO', message='VENDA')
+//_______________________________________________________________________________________________________________________________________
+
+`
+
+</details>
+
+
+
+
+//********************************************************** BB Touch ****************************************************************
+// // INPUTS
+// enable_bb_entry = input(title="Enable BB Strategy", type=input.bool, defval=true)
+// bb_length = input(title="Deep",defval=24, minval=1)
+// mult = input(title="Var",type=input.float, defval=2.3, minval=0.1, maxval=10)
+// // VARIABLES
+// source = close
+// basis = ema(source, bb_length)
+// dev = mult * stdev(source, bb_length)
+// upper = basis + dev
+// lower = basis - dev
+// // FUNCTIONS
+// bb_entry() =>
+//     bb_buy = crossover(source, lower)
+//     bb_sell = crossunder(source, upper)
+//     // bb_buy = (low < lower) and (close > lower)
+//     // bb_sell = (high > upper) and (close < upper)
+//     [bb_buy,bb_sell]
+// // APPLICATION
+// [aux_buy, aux_sell] = bb_entry()
+
+// if(enable_bb_entry and (patternSide == 1))
+//     buy := true
+// if(enable_bb_entry and (patternSide == -1))
+//     sell := true
+
+// // PLOT 
+// plot(basis)
+// plot(upper)
+// plot(lower)
+
+//_______________________________________________________________________________________________________________________________________
+
+
+//********************************************************** BB Touch ****************************************************************
+// INPUTS
+// arrow=0
+
+// assetClose_in = security("ETHUSDT", "15", close, lookahead=barmerge.lookahead_off)
+// assetHigh_in = security("ETHUSDT", "15", high, lookahead=barmerge.lookahead_off)
+// assetLow_in = security("ETHUSDT", "15", low, lookahead=barmerge.lookahead_off)
+
+// assetClose_exit = security("ETHUSDT", "5", close, lookahead=barmerge.lookahead_off)
+// assetHigh_exit = security("ETHUSDT", "5", high, lookahead=barmerge.lookahead_off)
+// assetLow_exit = security("ETHUSDT", "5", low, lookahead=barmerge.lookahead_off)
+
+// // plot(assetHigh_in)
+// // plot(assetLow_in)
+// // plot(assetHigh_exit)
+// // plot(assetLow_exit)
+
+// if((high > assetHigh_in[0]) and assetHigh_in[1] >= assetHigh_in[0])
+//     arrow := 1
+// if((low < assetLow_in[0]) and assetLow_in[1] <= assetLow_in[0])
+//     arrow := -1
+
+// if(strategy.position_size < 0)
+//     if((close > assetHigh_in[0]) and assetHigh_in[1] >= assetHigh_in[0])
+//         arrow := 1
+        
+// else if(strategy.position_size > 0)
+//     if((close < assetLow_in[0]) and assetLow_in[1] <= assetLow_in[0])
+//         arrow := -1
+
+// // EXIT
+// if(strategy.position_size < 0)
+//     if((close > assetHigh_exit[0]) and assetHigh_exit[1] >= assetHigh_exit[0])
+//         strategy.close("sell", strategy.short)
+        
+// else if(strategy.position_size > 0)
+//     if((close < assetLow_exit[0]) and assetLow_exit[1] <= assetLow_exit[0])
+//         strategy.close("buy", strategy.long)
+
+// // plotarrow(arrow, colorup=color.green, colordown=color.red, transp=20, offset=-1)
+
+// if(arrow != 0)
+//     buy := (arrow == 1)
+//     sell := (arrow == -1)
+
+
+//_______________________________________________________________________________________________________________________________________
